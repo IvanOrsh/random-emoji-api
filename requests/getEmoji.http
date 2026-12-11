@@ -1,0 +1,34 @@
+### variables
+@baseUrl = http://localhost:3000
+@apiKey = {{$dotenv API_KEY}}
+
+### Get Emoji with invalid key
+GET {{baseUrl}}/
+x-api-key: invalid
+User-Agent: HTTPie
+
+### Get Emoji
+GET {{baseUrl}}/
+# x-api-key: {{$dotenv API_KEY}}
+x-api-key: {{apiKey}}
+User-Agent: HTTPie
+
+### Get Emoji by Index
+GET {{baseUrl}}?index=2
+x-api-key: {{apiKey}}
+User-Agent: HTTPie
+
+### Get Emoji by Invalid Index
+GET {{baseUrl}}?index=abc
+x-api-key: {{apiKey}}
+User-Agent: HTTPie
+
+### Get Emoji by Index ''
+GET {{baseUrl}}?index=
+x-api-key: {{apiKey}}
+User-Agent: HTTPie
+
+### Get Emoji by Index Too Large
+GET {{baseUrl}}?index=100
+x-api-key: {{apiKey}}
+User-Agent: HTTPie
