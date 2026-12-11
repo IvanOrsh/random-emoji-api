@@ -7,7 +7,7 @@ on:
 # Never run two deploys at once, and don't cancel one that's in progress
 concurrency:
   group: deploy-production
-  cancel-in-progress: truea
+  cancel-in-progress: true
 
 jobs:
   test:
