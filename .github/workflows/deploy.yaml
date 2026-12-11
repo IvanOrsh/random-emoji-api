@@ -1,0 +1,27 @@
+name: Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+# Never run two deploys at once, and don't cancel one that's in progress
+concurrency:
+  group: deploy-production
+  cancel-in-progress: truea
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yaml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    container: ghcr.io/railwayapp/cli:latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Deploy to Railway
+        run: railway up --service random-emoji-api --ci

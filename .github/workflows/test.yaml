@@ -8,6 +8,7 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch: # lets you run it by hand from the Actions tab
+  workflow_call: # lets deploy.yaml reuse the whole test workflow
 
 # If you push again to the same branch, cancel the older, now-outdated run
 concurrency:

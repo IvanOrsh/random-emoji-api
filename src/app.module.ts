@@ -1,4 +1,5 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -10,7 +11,14 @@ import { TransformResponseInterceptor } from './common/transform-response/transf
 import { LoggerService } from './logger.service.js';
 
 @Module({
-  imports: [],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true, // available everywhere, no re-importing
+      // .env is loaded if it exists;
+      // on Railway/CI it doesn't
+      // real environment variables are used instead
+    }),
+  ],
   controllers: [AppController],
   providers: [
     AppService,
